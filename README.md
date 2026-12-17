@@ -2,7 +2,7 @@
 
 I build models and feedback controllers for robots, industrial processes and networked systems. How should a controller respond when its measurements are late, missing or uncertain?
 
-**[View all seven projects and demos](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md)**
+**[Explore the interactive portfolio](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/)** · **[View the project gallery on GitHub](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md)**
 
 | Robot tracking during a simulated outage | Two-axis ball-and-plate prototype |
 | :---: | :---: |
