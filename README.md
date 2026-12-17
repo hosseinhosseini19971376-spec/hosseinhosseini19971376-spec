@@ -1,26 +1,23 @@
 # Robotics & control engineering
 
-I build models and feedback controllers for robots, industrial processes and networked systems. How should a controller respond when its measurements are late, missing or uncertain?
+I build feedback controllers for physical systems and study how robots and networked machines respond to missing measurements. My work spans embedded firmware, process simulation and optimal control.
 
-**[Explore the interactive portfolio](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/)** · **[View the project gallery on GitHub](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md)**
+**[Explore the interactive portfolio](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/)** · [Browse the technical gallery](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md)
 
-| Robot tracking during a simulated outage | Two-axis ball-and-plate prototype |
-| :---: | :---: |
-| ![Leader and follower in simulation](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/attack-scenario.gif) | ![Physical plate and servo assembly](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/prototype.jpg) |
-| [Compare normal tracking](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/master-slave-motion.gif) | [See the mechanical linkage](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/mechanical-schematic.jpg) |
+| Process control · STM32 | Robotics · MATLAB | Embedded control · Arduino |
+| :---: | :---: | :---: |
+| [![Deaerator simulator](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/scada-dashboard.png)](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#process) | [![FANUC model animation](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/kinematics.gif)](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#fanuc) | [![Ball and plate assembly](https://raw.githubusercontent.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/main/media/prototype.jpg)](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#balance) |
 
-## Selected work
+## Selected projects
 
-| Project | What I explored |
-| --- | --- |
-| [Robot tracking during a dropout](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#tracking) | Gravity compensation and recovery after communication loss |
-| [Balancing a ball on a plate](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#balance) | Touchscreen feedback and independent PID loops for two servos |
-| [FANUC S-420i workspace](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#fanuc) | Workspace sampling and singularities in a six-axis arm |
-| [Consensus with interrupted links](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#consensus) | State estimation when links between agents fail |
-| [Deaerator pressure and level](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#process) | Pressure and water level regulation with a Python simulator and STM32 controller |
-| [Teleoperation with a delay](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#delay) | Finite-horizon tracking under communication delay |
-| [Prediction with missing measurements](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md#prediction) | Comparing LQR and predictive control when measurements are missing |
+| Project | Engineering focus |
+| :--- | :--- |
+| [Deaerator Level & Pressure Control with STM32](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#process) | Two 50 Hz PI loops and a serial hardware-in-the-loop interface |
+| [Two-Axis Ball-and-Plate PID Controller](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#balance) | Touchscreen sensing, servo control and contact-loss handling |
+| [Robot Arm Tracking Under Communication Loss](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#tracking) | Reference reconstruction, adaptive gravity compensation and nonlinear MPC |
+| [FANUC S-420i Kinematics, Singularities & Dynamics](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#fanuc) | Six-axis modelling, workspace sampling and Jacobian analysis |
+| [Resilient Consensus for Six Networked Agents](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#consensus) | Distributed state estimation across interrupted communication links |
+| [Finite-Horizon LQR for Delayed Teleoperation](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#delay) | Riccati recursion cross-checked against batch optimisation |
+| [Predictive Control During Measurement Outages](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#prediction) | Output prediction for UPS systems, microgrids and manipulators |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++
-
-Simulation plots and animations illustrate model behavior. The prototype photos document the mechanical assembly. Hardware performance has not been independently verified.
