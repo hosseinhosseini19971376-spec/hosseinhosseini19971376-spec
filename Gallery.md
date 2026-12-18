@@ -238,3 +238,31 @@ The assistant starts with order submission disabled. I can run a single cycle or
 ![Permission, account, exposure and order checks for demo execution](media/mt5-controls.svg)
 
 ---
+
+## XAU/USD Pattern Matching & Price Projections
+
+**Python · NumPy · pandas · Numba · Matplotlib**
+
+After a sharp drop in gold, what happened on earlier occasions when the price moved in a similar way? I built a Python tool that searches historical gold prices, then plots the paths that followed the closest matches.
+
+### Finding similar moves
+
+I compare closing prices and volume over five window lengths. Normalising each window lets me compare moves at different price levels. Dynamic time warping aligns moves that unfolded at different speeds. The ranking also rewards historical periods that appear across several window lengths.
+
+### Reading the chart
+
+The black line shows the latest prices. At the dotted boundary, I shift each historical continuation to the last observed price. The dashed lines show those alternatives and the blue line shows their weighted average. The one-minute version looks ahead 40 bars. The 15-minute version looks ahead 20 bars, or five hours.
+
+![One-minute gold prices after a sharp drop, with five historical paths and their weighted average over a 40-bar window](media/xauusd-40.png)
+
+![Gold price projections using an 80-bar window](media/xauusd-80.png)
+
+### Testing the decision rules
+
+The tool scores both directions and checks the potential reward against the risk. A separate notebook replays historical candles and tracks simulated exits at a target or stop. The charts show possible paths. Measuring accuracy requires comparing them with what actually happened next.
+
+### Why 61% still gave a neutral signal
+
+In the 40-bar example, paths ending above the last price carried 61% of the total weight. One path fell far enough to pull the blue average below the starting price. The buy score reached only 1.84 against a threshold of 2.69, so the tool stayed neutral. The 61% describes the selected paths, not a measured success rate.
+
+---

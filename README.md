@@ -22,5 +22,6 @@ I build feedback controllers for physical systems and study how robots and netwo
 | [Market Structure Monitor](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#market) | An LLM agent reviews each new candle after a rule-based alert, explains whether to wait and leaves demo execution to the trader. |
 | [Engineering Documentation RAG Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rag) | An LLM agent answers instrumentation questions using hybrid search, reranked passages and citations to the exact manual pages. |
 | [MT5 Multi-Agent Trading Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#mt5) | Local screening across four timeframes, validated LLM agent votes and risk checks for demo orders. |
+| [XAU/USD Pattern Matching & Price Projections](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#xauusd) | I compare one-minute and 15-minute gold price patterns with historical matches and show how their paths diverge after a similar move. |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++
