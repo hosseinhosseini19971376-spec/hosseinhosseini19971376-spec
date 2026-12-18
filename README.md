@@ -1,6 +1,6 @@
 # Robotics & control engineering
 
-I build feedback controllers for physical systems and study how robots and networked machines respond to missing measurements. My work spans embedded firmware, process simulation and optimal control.
+I build feedback controllers for physical systems and study how robots and networked machines respond to missing measurements. My work spans embedded firmware, process simulation and optimal control. I also build LLM agents for market monitoring and engineering document search.
 
 **[Explore the interactive portfolio](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/)** · [Browse the technical gallery](https://github.com/hosseinhosseini19971376-spec/hosseinhosseini19971376-spec/blob/main/Gallery.md)
 
@@ -19,7 +19,7 @@ I build feedback controllers for physical systems and study how robots and netwo
 | [Resilient Consensus for Six Networked Agents](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#consensus) | Distributed state estimation across interrupted communication links |
 | [Finite-Horizon LQR for Delayed Teleoperation](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#delay) | Riccati recursion cross-checked against batch optimisation |
 | [Predictive Control During Measurement Outages](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#prediction) | Output prediction for UPS systems, microgrids and manipulators |
-| [Market Structure Monitor](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#market) | Rule-based market alerts, AI review and manual demo execution |
-| [Engineering Documentation RAG Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rag) | Hybrid document search with page-level citations |
+| [Market Structure Monitor](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#market) | An LLM agent reviews each new candle after a rule-based alert, explains whether to wait and leaves demo execution to the trader. |
+| [Engineering Documentation RAG Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rag) | An LLM agent answers instrumentation questions using hybrid search, reranked passages and citations to the exact manual pages. |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++
