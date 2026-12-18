@@ -24,5 +24,6 @@ I build feedback controllers for physical systems and study how robots and netwo
 | [MT5 Multi-Agent Trading Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#mt5) | Local screening across four timeframes, validated LLM agent votes and risk checks for demo orders. |
 | [XAU/USD Pattern Matching & Price Projections](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#xauusd) | I compare one-minute and 15-minute gold price patterns with historical matches and show how their paths diverge after a similar move. |
 | [Reinforcement Learning for XAU/USD Trading](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rl) | I trained a PyTorch agent to choose between waiting and trading at gold price reversals, then tested it on later one-minute candles. |
+| [Filtering XAU/USD Reversals with Ensemble Learning](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#ensemble) | I combine five classifiers to estimate whether a gold trade will reach its target before its stop after a reversal on the five-minute chart. |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++

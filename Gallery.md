@@ -288,3 +288,25 @@ At episode 9,100, the simulated balance started at $100 and ended near $670 afte
 ![Simulated XAU/USD balance by trade count at episode 9,100, showing a late drawdown and recovery](media/rl-eval-9100.png)
 
 ---
+
+## Filtering XAU/USD Reversals with Ensemble Learning
+
+**Python · scikit-learn · Optuna · XGBoost · LightGBM**
+
+After a reversal in gold prices, can a model identify which trades will reach their target before hitting their stop? I combined five classifiers to filter potential entries on five-minute XAU/USD candles.
+
+### Defining a successful trade
+
+I used a ZigZag indicator that adjusts to volatility to identify swing highs and lows. Once a swing is confirmed, I place the simulated stop at the swing price and set the target twice as far from entry. I then follow subsequent candles to see which level the price hits first.
+
+### Combining five models
+
+I trained on the first 59,056 examples and evaluated 14,764 later ones. I used Optuna to tune the models and five chronological validation folds to measure precision. Models with higher validation precision received more weight when I averaged the probabilities from logistic regression, random forest, gradient boosting, XGBoost and LightGBM.
+
+### Why the balance rose with a 37% win rate
+
+Of the 2,351 trades the model selected, 871 reached the target and 1,480 hit the stop. With targets twice the stop distance, gross gains outweighed gross losses by a factor of 1.11. The simulated balance rose from $100 to $3,567.98, with a maximum drawdown of 36.32%. I chose the entry threshold on the same period used to plot this curve, so an independent evaluation still requires fresh data.
+
+![Simulated balance across 2,351 gold trades, peaking near $4,900 before falling back to about $3,568](media/xauusd-ensemble-balance.png)
+
+---
