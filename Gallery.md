@@ -206,3 +206,35 @@ The agent uses the top-ranked passages to explain the relevant specification or 
 ![Loop Integrity question and page references](media/evidence.svg)
 
 ---
+
+## MT5 Multi-Agent Trading Assistant
+
+**Python 3.12 · MetaTrader 5 · pandas · Pydantic · SQLite · pytest**
+
+I built a Python assistant that ranks instruments locally before asking a team of LLM agents to evaluate the strongest candidates. Each cycle records which symbols passed screening, which agent responses counted and why the system allowed or blocked a demo order.
+
+*Concept illustration and workflow diagrams. The application runs through the terminal and writes JSON reports.*
+
+![Concept illustration of three analysis roles connected to a shared execution safeguard](media/mt5-concept.svg)
+
+### Screening before the first LLM call
+
+The assistant collects candles from MetaTrader 5 across four timeframes (M5, M15, H1 and H4). It builds a market profile for each symbol and filters out stale data, excessive spreads and incomplete timeframe coverage. A local ranking step limits the number of external requests. In the example configuration, up to three candidates reach the agents per cycle.
+
+### How the agents reach a decision
+
+I separated market context, momentum analysis and response validation into distinct roles. Only successful, valid responses count toward the combined decision. If an agent fails or returns a fallback response, the system records NO_TRADE and excludes that response from the vote. The report captures agent health, response times and errors so I can trace a missing vote.
+
+![Market data screening, ranking, agent voting and cycle reporting](media/mt5-cycle.svg)
+
+### From a proposed trade to a demo order
+
+The risk module calculates position size, entry, stop loss and target. It checks per-trade risk, total exposure, trade limits and existing positions in the same symbol. The executor verifies market conditions, volume and order parameters before calling MT5’s order_check. A failed check can block submission and leave a reason in the report.
+
+### What happens in PAPER mode
+
+The assistant starts with order submission disabled. I can run a single cycle or monitor continuously and inspect each symbol in the terminal or cycle_summary.json. Demo orders require an explicit mode change, separate trading permission and a verified demo account. The execution path blocks real accounts.
+
+![Permission, account, exposure and order checks for demo execution](media/mt5-controls.svg)
+
+---
