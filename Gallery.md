@@ -146,3 +146,43 @@ Reference · Zhang, Chen and Li (2021), Resilient Predictive Control for Cyber�
 
 ---
 
+
+## Market Structure Monitor
+
+**Python · MetaTrader 5 · Telegram Bot API · Groq · Streamlit**
+
+I built a monitor that scans multiple symbols and timeframes for price moves into predefined zones. It checks pivots, trend lines, channels and support or resistance levels, then sends an annotated chart to Telegram.
+
+After each candle closes, a language model reviews the updated setup. The trader decides whether to enter. The bot calculates position size from the risk limit and saves the chart and outcome for later review.
+
+**Three separate examples**
+
+The XAUUSD alert flags a possible reversal. In the US30CASH example, the model suggests waiting because the spread exceeds the risk limit. The US100CASH chart records a demo trade that reached its target.
+
+*English reconstructions using the original charts from three separate examples.*
+
+![XAUUSD alert](media/alert.svg)
+
+![US30CASH review](media/review.svg)
+
+![US100CASH result](media/outcome.svg)
+
+---
+
+## Engineering Documentation RAG Assistant
+
+**Python · PyMuPDF · SQLite FTS5 · Sentence Transformers · FastAPI · Groq**
+
+I built a search assistant for power-plant instrumentation manuals and datasheets. Engineers can narrow a question to one category or document, then open the exact PDF page behind an answer.
+
+The indexing pipeline preserves page numbers. BM25 matches model codes and technical terms, while multilingual embeddings find related passages. A cross-encoder ranks the results before the language model answers. The assistant flags gaps when the documents provide too little evidence.
+
+**Checking a maintenance procedure**
+
+The example asks when to run Loop Integrity characterization. The answer links to pages 34 and 36 of the Rosemount pressure transmitter reference manual so the engineer can check the procedure.
+
+*English reconstruction of the document search interface.*
+
+![Loop Integrity question and page references](media/evidence.svg)
+
+---
