@@ -21,5 +21,6 @@ I build feedback controllers for physical systems and study how robots and netwo
 | [Predictive Control During Measurement Outages](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#prediction) | Output prediction for UPS systems, microgrids and manipulators |
 | [Market Structure Monitor](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#market) | An LLM agent reviews each new candle after a rule-based alert, explains whether to wait and leaves demo execution to the trader. |
 | [Engineering Documentation RAG Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rag) | An LLM agent answers instrumentation questions using hybrid search, reranked passages and citations to the exact manual pages. |
+| [MT5 Multi-Agent Trading Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#mt5) | Local screening across four timeframes, validated LLM agent votes and risk checks for demo orders. |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++
