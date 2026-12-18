@@ -149,15 +149,25 @@ Reference · Zhang, Chen and Li (2021), Resilient Predictive Control for Cyber�
 
 ## Market Structure Monitor
 
-**Python · MetaTrader 5 · Telegram Bot API · Groq · Streamlit**
+**Python · MetaTrader 5 · Telegram Bot API · LLM agent · Streamlit**
 
-I built a monitor that scans multiple symbols and timeframes for price moves into predefined zones. It checks pivots, trend lines, channels and support or resistance levels, then sends an annotated chart to Telegram.
+I built a system that watches multiple instruments and timeframes in MetaTrader 5. Once price reaches a zone defined by my strategy, an LLM agent gives the trader a second opinion after each candle closes. The trader retains control of every entry.
 
-After each candle closes, a language model reviews the updated setup. The trader decides whether to enter. The bot calculates position size from the risk limit and saves the chart and outcome for later review.
+### How the system identifies a setup
 
-**Three separate examples**
+The scanner locates pivots, builds trend lines and channels, and checks where they overlap with support or resistance. When price enters a qualifying zone, the Telegram bot sends a marked-up chart with the instrument, timeframe, price range and potential direction. It then tracks the setup candle by candle while the trader waits for confirmation.
 
-The XAUUSD alert flags a possible reversal. In the US30CASH example, the model suggests waiting because the spread exceeds the risk limit. The US100CASH chart records a demo trade that reached its target.
+### What the LLM agent evaluates
+
+With the optional review enabled, the bot sends the updated setup to the agent after each candle closes. The agent weighs the latest price action, confirmation signal and spread against the risk limit. It explains whether the evidence supports entry or favors waiting. This gives the trader a chance to reconsider the original alert as conditions change.
+
+### Who controls execution
+
+Only the strategy rules can flag a setup. The agent has no authority to open a trade. The trader can wait, stop monitoring or manually choose a direction for a demo order. The bot calculates position size from the risk limit and records the entry, stop loss, targets, exit and final chart for review.
+
+### Why the agent suggested waiting
+
+In the US30CASH example, the spread exceeded the risk limit and the latest candle had yet to confirm a reversal. The agent cited both reasons for waiting. The XAUUSD alert and the closed US100CASH demo trade illustrate separate setups.
 
 *English reconstructions using the original charts from three separate examples.*
 
@@ -171,15 +181,25 @@ The XAUUSD alert flags a possible reversal. In the US30CASH example, the model s
 
 ## Engineering Documentation RAG Assistant
 
-**Python · PyMuPDF · SQLite FTS5 · Sentence Transformers · FastAPI · Groq**
+**Python · PyMuPDF · SQLite FTS5 · BM25 · FastAPI · LLM agent**
 
-I built a search assistant for power-plant instrumentation manuals and datasheets. Engineers can narrow a question to one category or document, then open the exact PDF page behind an answer.
+I built a retrieval-augmented generation (RAG) assistant for power-plant instrumentation manuals and datasheets. An LLM agent answers technical questions using retrieved passages and links each answer to the source document and PDF page.
 
-The indexing pipeline preserves page numbers. BM25 matches model codes and technical terms, while multilingual embeddings find related passages. A cross-encoder ranks the results before the language model answers. The assistant flags gaps when the documents provide too little evidence.
+### From equipment manuals to searchable passages
 
-**Checking a maintenance procedure**
+A single character in a model code can change which specification applies. The ingestion pipeline extracts text with PyMuPDF, splits it into passages and preserves the document name and page number. Engineers can narrow a search to one equipment category or a specific manual before asking a question.
 
-The example asks when to run Loop Integrity characterization. The answer links to pages 34 and 36 of the Rosemount pressure transmitter reference manual so the engineer can check the procedure.
+### How the system ranks evidence
+
+BM25 keyword search finds exact identifiers and technical terms. Multilingual vector search finds passages that describe the same concept in different words or languages. A cross-encoder then evaluates each candidate alongside the question and ranks the strongest matches first.
+
+### How the LLM agent answers
+
+The agent uses the top-ranked passages to explain the relevant specification or procedure. Page-level citations let the engineer inspect the original wording, tables and operating conditions. When the retrieved documents give too little support for a conclusion, the assistant flags the gap and explains the limits of the available evidence.
+
+### A question an engineer can verify
+
+“When should I run Loop Integrity characterization?” The example answer identifies initial installation and power-up, along with major changes to the loop’s electrical properties. It cites pages 34 and 36 of the Rosemount pressure transmitter reference manual. The interface shows 818 indexed pages across 23 documents.
 
 *English reconstruction of the document search interface.*
 
