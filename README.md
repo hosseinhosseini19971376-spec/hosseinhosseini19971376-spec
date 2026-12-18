@@ -19,5 +19,7 @@ I build feedback controllers for physical systems and study how robots and netwo
 | [Resilient Consensus for Six Networked Agents](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#consensus) | Distributed state estimation across interrupted communication links |
 | [Finite-Horizon LQR for Delayed Teleoperation](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#delay) | Riccati recursion cross-checked against batch optimisation |
 | [Predictive Control During Measurement Outages](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#prediction) | Output prediction for UPS systems, microgrids and manipulators |
+| [Market Structure Monitor](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#market) | Rule-based market alerts, AI review and manual demo execution |
+| [Engineering Documentation RAG Assistant](https://hosseinhosseini19971376-spec.github.io/hosseinhosseini19971376-spec/#rag) | Hybrid document search with page-level citations |
 
 **Tools** · MATLAB and Simulink · Python · STM32 · Arduino · C and C++
