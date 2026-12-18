@@ -266,3 +266,25 @@ The tool scores both directions and checks the potential reward against the risk
 In the 40-bar example, paths ending above the last price carried 61% of the total weight. One path fell far enough to pull the blue average below the starting price. The buy score reached only 1.84 against a threshold of 2.69, so the tool stayed neutral. The 61% describes the selected paths, not a measured success rate.
 
 ---
+
+## Reinforcement Learning for XAU/USD Trading
+
+**Python · PyTorch · MetaTrader 5 · NumPy · pandas**
+
+When gold reverses direction, should the agent take the trade or wait? I built a simulator that replays one-minute XAU/USD candles and lets a reinforcement learning agent choose when to enter and how far to set its profit target.
+
+### Seven possible actions
+
+The agent can wait, buy or sell. For each direction it can aim for one, two or three times the distance to the stop. The simulator allows a buy only when ZigZag confirms a swing low and a sell only when it confirms a swing high.
+
+### How the agent learns
+
+I trained a dueling Double DQN on the first 80% of the candles from MetaTrader 5 and reserved the last 20% for evaluation. The network combines recent candles, technical indicators and swing points with the account balance and position. During evaluation, it waits unless a trade scores at least 0.1 above waiting.
+
+### Reading the balance curve
+
+At episode 9,100, the simulated balance started at $100 and ended near $670 after roughly 950 trades. The final stretch includes a fall from about $650 to $515 before a recovery. This single simulation assumes zero spread and commission. Live performance remains untested.
+
+![Simulated XAU/USD balance by trade count at episode 9,100, showing a late drawdown and recovery](media/rl-eval-9100.png)
+
+---
